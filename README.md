@@ -1,11 +1,11 @@
 # Animated Decal Node for all Godot 4 Renderers
-This plugin provides both instanced and non-instanced animated decal node functionality for all Renderers in Godot 4.4-4.6, packaged as an easy-to-use plugin.
+This plugin provides both instanced and non-instanced animated decal node functionality for all Renderers in Godot 4.4-4.7.1, packaged as an easy-to-use plugin.
 
 Allows thousands of decals to be drawn with one draw call and performs well.  No limits set, unlike Godot's Compatibility/Mobile Decal limits of Max 8 decals per mesh and max 64 decals per frame.
 
 > [!IMPORTANT]  
-> There is currently a [PR](https://github.com/godotengine/godot/pull/118070) to get Decal support for the Compatibility Renderer,
-> with the same support as the Mobile renderer (Max 8 decals per surface, max 64 decals per frame).
+> The [PR](https://github.com/godotengine/godot/pull/118070) to support the Decal Node for the Compatibility Renderer has been merged,
+> with the same support as the Mobile renderer (Max 8 decals per surface, max 64 decals per frame).  It should be available when Godot 4.8 launches.
 > If you need to use hundreds or thousands of decals on a single mesh, then my solution is a very good option.
 
 Included Demo scene:
@@ -34,7 +34,7 @@ Included Demo scene:
   - `DecalCompatibility` extends `MeshInstance3D`, which should be used when only one decal is needed.
   - `DecalInstanceCompatibility` extends `MultiMeshInstance3D`, which should be used when you need large amounts of the same decal, like bullet holes.
 - No need to modify shaders - fully usable via the Godot editor Inspector.
-- Full transparency support.
+- Full transparency support of the decal, but cannot project on semi-transparent geometry, only opaque geometry.
 - Easy fading controls with start, end, and power parameters.
 - Individual decal alpha control when using the `DecalInstanceCompatibility` node.
 - Fully documented code.
@@ -54,7 +54,7 @@ Included Demo scene:
 
 As of V1.1 of the plugin, you can now use the plugin with the Forward+ or Mobile renderers.
 
-Tested on Godot 4.4.1 to 4.6.2.
+Tested on Godot 4.4.1 to 4.7.1.
 
 ## Limitation analysis of Godot's built in Decals nodes
 
@@ -62,16 +62,22 @@ From Godot official [documentation](https://docs.godotengine.org/en/stable/tutor
 
 | Decal Implementation | Decals per mesh | Decals per frame | Animation Support | PBR Shaded | Cull Mask / Stencil Support |
 | --- | --- | --- | --- | --- | --- |
-| Godot's Forward+ Decal | Unlimited | Default limit of 512 clustered elements  | No | Yes | Cull mask |
-| Godot's Mobile Decal | 8 | Default limit of 64  | No | Yes | Cull mask |
-| Godot's Compatibility Decal | 8 | Default limit of 64  | No | Yes | Cull mask |
+| Godot's Forward+ Decal | Unlimited | Default limit of 512 clustered elements  | Yes | Yes | Cull mask |
+| Godot's Mobile Decal | 8 | Default limit of 64  | Yes | Yes | Cull mask |
+| Godot's Compatibility Decal | 8 | Default limit of 64  | Yes | Yes | Cull mask |
 | **This plugin** | Unlimited | Unlimited  | Yes | No | Stencil Support |
+
+Video explaining limitations of Mobile/Compatibility decals: https://youtu.be/mcV4-2ymtlU
 
 Summary:
  - if QUANTITY of decals important = use this plugin.
- - if ANIMATION of decals important = use this plugin.
+ - if ANIMATION of decals important = use Godot's default Decal nodes.
  - if PBR QUALITY of decals important = use Godot's default Decal nodes.
  - if projecting decals on semi-transparent materials = use Godot's default Decal nodes.
+
+## Try to do this on the offical Godot Decal Node using the Compatibility Renderer!
+
+https://github.com/user-attachments/assets/65baf898-8b2a-42cf-9b2e-d789fb8d3fa2
 
 ## Installing
 
@@ -103,7 +109,7 @@ Use this node if you plan to use many copies of the same decal, such as bullet h
 `custom_data` is used to modify individual decal instances.
 
  - `custom_data.r` = instanced one_shot timestamp
- - `custom_data.g` = in es * y_frames - 1)]`
+ - `custom_data.g` = instanced frame offset `[0..(x_frames * y_frames - 1)]`
  - `custom_data.b` = Not used
  - `custom_data.a` = instance alpha of decal: use `fade_out_instance(instance_id, fade_out_time, start_delay)`
 
