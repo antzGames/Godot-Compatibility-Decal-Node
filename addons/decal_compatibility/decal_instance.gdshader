@@ -64,14 +64,14 @@ vec3 world_pos_from_depth(float depth, vec2 screen_uv, mat4 inverse_proj, mat4 i
 }
 
 float smooth_fade(float y_pos) {
-    // Normalize Y position (-0.5 to 0.5) -> (0 to 1)
-    float normalized_y = clamp((y_pos + cube_half_size.y) / (2.0 * cube_half_size.y), 0.0, 1.0);
+	// Normalize Y position (-0.5 to 0.5) -> (0 to 1)
+	float normalized_y = clamp((y_pos + cube_half_size.y) / (2.0 * cube_half_size.y), 0.0, 1.0);
 
-    // Calculate fade factor
-    float fade_factor = smoothstep(fade_start, fade_end, normalized_y);
-    fade_factor = pow(fade_factor, fade_power);
+	// Calculate fade factor
+	float fade_factor = smoothstep(fade_start, fade_end, normalized_y);
+	fade_factor = pow(fade_factor, fade_power);
 
-    return 1.0 - fade_factor;
+	return 1.0 - fade_factor;
 }
 
 bool checkCameraClippingDecal(mat4 inv_view_matrix, mat4 inv_model_matrix) {
@@ -124,17 +124,17 @@ void fragment() {
 		discard;
 	}
 
-    vec2 NEW_UV = (test_pos.xz * scale_mod.xz) + 0.5;
+	vec2 NEW_UV = (test_pos.xz * scale_mod.xz) + 0.5;
 
-    // Default fade factor (1.0 means no fade)
-    float y_fade = 1.0;
+	// Default fade factor (1.0 means no fade)
+	float y_fade = 1.0;
 
-    // Only calculate fade if enabled
-    if (enable_y_fade) {
-        y_fade = smooth_fade(test_pos.y);
-        if (y_fade <= 0.0) {
-            discard;
-        }
+	// Only calculate fade if enabled
+	if (enable_y_fade) {
+		y_fade = smooth_fade(test_pos.y);
+		if (y_fade <= 0.0) {
+			discard;
+		}
 	}
 
 	// Flipbook?
