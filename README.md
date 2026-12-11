@@ -4,7 +4,7 @@ This plugin provides both instanced and non-instanced animated decal node functi
 Allows thousands of decals to be drawn with one draw call and performs well.  No limits set, unlike Godot's Compatibility/Mobile Decal limits of Max 8 decals per mesh and max 64 decals per frame.
 
 > [!IMPORTANT]  
-> Godot 4.8 finally supports the Decal Node for the Compatibility Renderer with the same limitations as the Mobile renderer (Max 8 decals per surface, max 64 decals per frame). If you need to use hundreds or thousands of decals on a single mesh, then my solution is still a very good option.
+> Godot 4.8 finally supports the Decal Node for the Compatibility Renderer with the same limitations as the Mobile renderer (Max 8 decals per surface, max 64 decals per frame). If you need to use hundreds or thousands of decals on a single mesh, then my solution is still a very good option.  Video explaining limitations of Mobile/Compatibility decals: https://youtu.be/mcV4-2ymtlU
 
 Included Demo scene:
 
